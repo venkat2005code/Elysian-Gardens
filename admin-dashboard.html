@@ -236,15 +236,116 @@
             transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .dash-topbar {
-            padding: 1rem 1.5rem;
+        /* ===== DASHBOARD HEADER ===== */
+        .dash-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
             background: var(--bg-card);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 900;
-            margin: -2.5rem -2.5rem 2rem;
-            display: none;
+            margin: -2.5rem -2.5rem 2rem -2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            letter-spacing: 0.5px;
+        }
+
+        [data-theme="dark"] .header-title {
+            color: #f3e8f3;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .header-icon-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+        }
+
+        .header-icon-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        /* Profile Area */
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.4rem 1rem 0.4rem 0.4rem;
+            border-radius: 50px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-profile:hover {
+            background: rgba(107, 78, 113, 0.08);
+            transform: translateY(-1px);
+        }
+
+        [data-theme="dark"] .header-profile:hover {
+            background: rgba(212, 165, 165, 0.08);
+        }
+
+        .header-profile .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .profile-info .avatar-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .profile-info .avatar-role {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        @media (min-width: 993px) {
+            .sidebar-toggle {
+                display: none !important;
+            }
         }
 
         .sidebar-toggle {
@@ -416,15 +517,40 @@
                 padding: 0;
             }
 
-            .dash-topbar {
-                display: flex;
+            .dash-header {
                 margin: 0;
-                width: 100vw;
-                position: sticky;
                 top: 0;
+                width: 100%;
+                position: sticky;
                 z-index: 1000;
-                justify-content: space-between;
-                align-items: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .header-title {
+                display: none;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .header-profile {
+                padding: 0;
+                border: none;
+                background: none;
+            }
+
+            .header-profile:hover {
+                background: none;
+                transform: none;
+            }
+
+            .header-left {
+                gap: 0.8rem;
+            }
+
+            .header-right {
+                gap: 0.8rem;
             }
 
             .dash-body {
@@ -525,19 +651,38 @@
 
                 <a href="index.html" class="sidebar-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </nav>
-            <div class="sidebar-bottom">
-                <div class="sidebar-bottom-left">
-                    <button class="icon-btn" id="dash-lang-toggle"><span>LTR</span></button>
-                    <button class="icon-btn" id="dash-theme-toggle"><i class="fas fa-moon"></i></button>
-                </div>
-            </div>
+
         </aside>
 
         <main class="dash-main">
-            <div class="dash-topbar">
-                <div></div>
-                <button class="sidebar-toggle" id="sidebar-toggle"><span></span><span></span><span></span></button>
-            </div>
+            <!-- Unified Dashboard Header -->
+            <header class="dash-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Sidebar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h2 class="header-title">Admin Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn header-icon-btn" id="dash-lang-toggle" title="Switch RTL/LTR">
+                        <span>LTR</span>
+                    </button>
+
+                    <button class="icon-btn header-icon-btn" id="dash-theme-toggle" title="Toggle Dark/Light">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="header-profile" onclick="document.querySelector('[data-section=\'settings\']').click();">
+                        <div class="avatar-circle">AD</div>
+                        <div class="profile-info">
+                            <span class="avatar-name">Arthur Dent</span>
+                            <span class="avatar-role">Preserve Director</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
             <div class="dash-body">
                 <!-- OVERVIEW -->

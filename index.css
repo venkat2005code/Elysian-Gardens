@@ -336,6 +336,7 @@ section {
 
 .hero h1 {
     font-size: 5rem;
+    line-height: 1.05;
     margin-bottom: 1rem;
 }
 
@@ -434,6 +435,12 @@ section {
     font-size: 3.5rem;
     font-family: var(--font-heading);
     font-weight: 800;
+}
+
+.stat-number::after {
+    content: '+';
+    font-size: 0.8em;
+    margin-left: 2px;
 }
 
 .stat-label {
@@ -694,6 +701,96 @@ section {
     font-size: 1.5rem;
     margin-bottom: 1rem;
 }
+
+/* Newsletter Section */
+.newsletter-section {
+    padding: 120px 5%;
+    background: var(--accent-primary);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/leaf.png');
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.newsletter-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0;
+    background: white;
+    padding: 6px;
+    border-radius: 60px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+    align-items: center;
+}
+
+.newsletter-form input {
+    flex: 1;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: transparent;
+    border-radius: 60px;
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: #999;
+}
+
+.newsletter-form .submit-btn {
+    background: var(--accent-primary);
+    color: white !important;
+    padding: 1.1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.newsletter-form .submit-btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.newsletter-form .submit-btn i {
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.newsletter-form .submit-btn:hover i {
+    transform: translateX(3px);
+}
+
 /* New Home 2 Specific Section Styles */
 
 /* Canopy Walk (Asymmetrical Grid) */
@@ -1030,6 +1127,12 @@ section {
     color: var(--accent-primary);
 }
 
+.counter-item-v2 span::after {
+    content: '+';
+    font-size: 0.8em;
+    margin-left: 2px;
+}
+
 /* Swipe and Slide Reveal Animations */
 .reveal-left {
     opacity: 0;
@@ -1177,6 +1280,7 @@ section {
 
 .hero-about h1 {
     font-size: 5rem;
+    line-height: 1.1;
     font-weight: 800;
 }
 
@@ -1762,9 +1866,7 @@ section {
 
     /* Stack buttons and input groups one by one */
     .hero-btns, 
-    .hero-v2-content div,
-    .newsletter div,
-    .newsletter form {
+    .hero-v2-content div {
         flex-direction: column !important;
         align-items: stretch !important;
         width: 100% !important;
@@ -1773,9 +1875,7 @@ section {
     }
 
     .hero-btns .login-btn,
-    .hero-v2-content .login-btn,
-    .newsletter input,
-    .newsletter button {
+    .hero-v2-content .login-btn {
         width: 100% !important;
         margin: 0 !important;
     }
@@ -2215,4 +2315,44 @@ section {
 @keyframes pulse-ring {
     0% { transform: scale(1); opacity: 1; }
     100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ===== NEWSLETTER RESPONSIVE FIX & SCROLL HINT FIX (max-width: 992px) ===== */
+@media (max-width: 992px) {
+    .scroll-hint {
+        display: none !important;
+    }
+
+    .newsletter-form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 1rem !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-top: 2.5rem !important;
+    }
+
+    .newsletter-form input {
+        width: 100% !important;
+        margin: 0 !important;
+        background: white !important;
+        border-radius: 60px !important;
+        padding: 1.2rem 2rem !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+        color: var(--text-primary) !important;
+    }
+
+    .newsletter-form .submit-btn {
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 60px !important;
+        padding: 1.2rem 2rem !important;
+        justify-content: center !important;
+        background: var(--bg-secondary) !important;
+        color: white !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
 }
